@@ -60,6 +60,9 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
     raw_files = sorted(RAW_DIR.glob("*.jpg"))
+    if not raw_files:
+        raise SystemExit(f"No .jpg images found in {RAW_DIR}. "
+                         "Put the original drone photos there and re-run.")
     print(f"Found {len(raw_files)} raw images")
 
     for i, path in enumerate(raw_files, 1):
