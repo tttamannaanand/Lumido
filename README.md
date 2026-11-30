@@ -55,8 +55,9 @@ brew install libusb          # macOS only, needed by Open3D
 Each step can also be run on its own, e.g. `.venv/bin/python pipeline/step4_depth.py 0287_0020`
 (depth map for a single image — handy for a live demo, ~15 s).
 
-Interactive 3D viewer: `.venv/bin/python pipeline/view.py outputs/dense_cloud_lite.ply`
-(left-drag rotate, scroll zoom, shift-drag pan).
+Interactive 3D viewer: `.venv/bin/python pipeline/view.py` (opens `dense_cloud.ply` if you've run the
+pipeline, otherwise the included `dense_cloud_lite.ply`; pass any `.ply` path to view another cloud).
+Left-drag rotate, scroll zoom, shift-drag pan.
 
 ## Rules compliance
 
