@@ -5,6 +5,7 @@ Mouse: left-drag = rotate, scroll = zoom, shift+drag = pan.  Keys: +/- point siz
 Run:  .venv/bin/python pipeline/view.py                        (dense cloud, or the lite one in the repo)
       .venv/bin/python pipeline/view.py outputs/sparse_cloud.ply
 """
+
 import sys
 from pathlib import Path
 
@@ -27,4 +28,6 @@ pcd = o3d.io.read_point_cloud(str(path))
 if len(pcd.points) == 0:
     raise SystemExit(f"{path} has no points (is it a valid .ply point cloud?)")
 print(f"{path}: {len(pcd.points):,} points")
-o3d.visualization.draw_geometries([pcd], window_name="Lumido - Lighthouse reconstruction", width=1600, height=1000)
+o3d.visualization.draw_geometries(
+    [pcd], window_name="Lumido - Lighthouse reconstruction", width=1600, height=1000
+)
