@@ -26,6 +26,15 @@ OUT_DIR = ROOT / "data" / "images"
 META_CSV = ROOT / "data" / "metadata.csv"
 
 MAX_SIDE = 1600  # long side of the working images, in pixels
+JPEG_SUFFIXES = {".jpg", ".jpeg"}
+
+
+def list_raw_images(folder):
+    """All JPEGs in folder, whatever the extension's case (.jpg, .JPG, .jpeg ...).
+    Cameras and card readers often write upper-case .JPG, which a plain
+    glob("*.jpg") skips on case-sensitive file systems."""
+    return sorted(p for p in folder.iterdir()
+                  if p.is_file() and p.suffix.lower() in JPEG_SUFFIXES) if folder.is_dir() else []
 
 
 def dms_to_degrees(dms, ref):
@@ -59,9 +68,9 @@ def focal_in_pixels(cam, width_px):
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
-    raw_files = sorted(RAW_DIR.glob("*.jpg"))
+    raw_files = list_raw_images(RAW_DIR)
     if not raw_files:
-        raise SystemExit(f"No .jpg images found in {RAW_DIR}. "
+        raise SystemExit(f"No .jpg/.jpeg images found in {RAW_DIR}. "
                          "Put the original drone photos there and re-run.")
     print(f"Found {len(raw_files)} raw images")
 
